@@ -20,7 +20,8 @@
 
 <style>
   /* ================================================================
-     GREY PALETTE — monochrome only.
+     STYLES — you don't need to touch anything in this <style> block
+     just to add/remove links. Scroll down to the "EDIT HERE" part.
      ================================================================ */
   :root {
     --bg:        #080808;
@@ -66,9 +67,7 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* ================================================================
-     PIXEL-ART SPACE BACKGROUND
-     ================================================================ */
+  /* ---------- Pixel space background ---------- */
   .space {
     position: fixed;
     inset: 0;
@@ -140,9 +139,7 @@
     );
   }
 
-  /* ================================================================
-     CONTENT
-     ================================================================ */
+  /* ---------- Content ---------- */
   main {
     position: relative;
     z-index: 1;
@@ -168,20 +165,46 @@
       0 0 18px rgba(255, 255, 255, .18);
   }
 
-  /* ---- Self-Balancing Adaptive Grid ---- */
-  nav {
+  /* ---------- Sections (Webcomic, Socials, ...) ---------- */
+  .sections {
     width: 100%;
     max-width: 21rem;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(28px, 5vw, 40px);
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 clamp(14px, 2.5vw, 18px);
+    font-family: var(--font-title);
+    font-size: clamp(.7rem, 2.6vw, .85rem);
+    font-weight: 400;
+    line-height: 1.3;
+    color: #ffffff;
+    text-shadow: 2px 2px 0 #000;
+  }
+  .section-title::before,
+  .section-title::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    background: var(--line);
+  }
+
+  .links {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: clamp(12px, 2.5vw, 16px);
   }
 
-  /* ---- Pixel Button ---- */
-  nav a {
+  /* ---------- Pixel button ---------- */
+  .links a {
     position: relative;
-    flex: 1 1 100%; /* Full width on phones */
+    flex: 1 1 100%;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -211,9 +234,8 @@
       transform .08s steps(2);
   }
 
-  /* Corner brackets */
-  nav a::before,
-  nav a::after {
+  .links a::before,
+  .links a::after {
     content: "";
     position: absolute;
     width: 12px;
@@ -222,20 +244,19 @@
     transition: border-color .1s steps(2);
     pointer-events: none;
   }
-  nav a::before {
+  .links a::before {
     top: -2px; left: -2px;
     border-right-color: transparent;
     border-bottom-color: transparent;
   }
-  nav a::after {
+  .links a::after {
     bottom: -2px; right: -2px;
     border-left-color: transparent;
     border-top-color: transparent;
   }
 
-  /* Hover state */
   @media (hover: hover) and (pointer: fine) {
-    nav a:hover {
+    .links a:hover {
       background: var(--face-hi);
       border-color: var(--line-hi);
       color: #ffffff;
@@ -245,14 +266,13 @@
         0 0 20px var(--glow);
       transform: translateY(-2px);
     }
-    nav a:hover::before,
-    nav a:hover::after { border-color: var(--bracket-hi); }
-    nav a:hover::before { border-right-color: transparent; border-bottom-color: transparent; }
-    nav a:hover::after  { border-left-color: transparent;  border-top-color: transparent; }
+    .links a:hover::before,
+    .links a:hover::after { border-color: var(--bracket-hi); }
+    .links a:hover::before { border-right-color: transparent; border-bottom-color: transparent; }
+    .links a:hover::after  { border-left-color: transparent;  border-top-color: transparent; }
   }
 
-  /* Push-down active effect */
-  nav a:active {
+  .links a:active {
     background: var(--face-lo);
     transform: translateY(3px);
     box-shadow:
@@ -260,28 +280,28 @@
       inset 0 0 0 1px rgba(0, 0, 0, .8);
   }
 
-  nav a:focus-visible {
+  .links a:focus-visible {
     outline: 2px solid #ffffff;
     outline-offset: 4px;
   }
 
-  /* ---- Tablet / Desktop (Clean 2 columns, balances any odd link automatically) ---- */
+  /* Tablet / desktop: 2 columns (an odd last link stays balanced) */
   @media (min-width: 600px) {
-    nav { max-width: 38rem; }
-    nav a {
+    .sections { max-width: 38rem; }
+    .links a {
       flex: 1 1 calc((100% - 16px) / 2);
       min-height: 64px;
     }
   }
 
   @media (min-width: 1024px) {
-    nav { max-width: 44rem; }
-    nav a { min-height: 70px; padding: 16px 24px; font-size: 1.02rem; }
+    .sections { max-width: 44rem; }
+    .links a { min-height: 70px; padding: 16px 24px; font-size: 1.02rem; }
   }
 
   @media (min-width: 1600px) {
-    nav { max-width: 52rem; }
-    nav a { min-height: 80px; font-size: 1.1rem; }
+    .sections { max-width: 52rem; }
+    .links a { min-height: 80px; font-size: 1.1rem; }
     h1 { font-size: 3.6rem; }
   }
 
@@ -289,8 +309,8 @@
   @media (max-height: 520px) and (orientation: landscape) {
     body { align-items: flex-start; padding-block: 18px; }
     h1 { font-size: 1.4rem; margin-bottom: 14px; }
-    nav { max-width: 44rem; }
-    nav a {
+    .sections { max-width: 44rem; gap: 20px; }
+    .links a {
       flex: 1 1 calc((100% - 16px) / 2);
       min-height: 48px;
       padding: 6px 12px;
@@ -300,25 +320,25 @@
 
   /* Accessibility */
   @media (prefers-reduced-motion: reduce) {
-    nav a { transition: none; }
-    nav a:hover, nav a:active { transform: none; }
+    .links a { transition: none; }
+    .links a:hover, .links a:active { transform: none; }
   }
 
   @media (prefers-contrast: more) {
     :root { --line: #a0a0a0; --bracket: #d0d0d0; }
-    nav a { border-width: 3px; }
+    .links a { border-width: 3px; }
   }
 
   @media (forced-colors: active) {
-    nav a { border: 2px solid ButtonText; box-shadow: none; }
-    nav a:focus-visible { outline: 2px solid Highlight; }
+    .links a { border: 2px solid ButtonText; box-shadow: none; }
+    .links a:focus-visible { outline: 2px solid Highlight; }
     h1 { text-shadow: none; }
   }
 </style>
 </head>
 <body>
 
-<!-- ================= PIXEL SPACE BACKGROUND ================= -->
+<!-- ================= PIXEL SPACE BACKGROUND (leave as is) ================= -->
 <div class="space" aria-hidden="true">
 
   <svg class="starfield" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
@@ -429,22 +449,57 @@
 
 <div class="scanlines" aria-hidden="true"></div>
 
-<!-- ================= CONTENT ================= -->
+<!-- ================================================================
+     EDIT HERE  ✏️
+     ----------------------------------------------------------------
+     HOW TO EDIT:
+
+     • CHANGE A LINK:  edit the part inside href="..." (the web address)
+                       and the text between > and </a> (the button label).
+
+     • ADD A LINK:     copy ONE whole line that starts with <a href
+                       and ends with </a>, paste it inside a section,
+                       then change the address and label.
+
+     • DELETE A LINK:  delete that one whole line.
+
+     • RENAME A SECTION: change the text inside <h2 ...>...</h2>.
+
+     • ADD A SECTION:  copy everything from <section> to </section>,
+                       paste it below another </section>, then change
+                       the title and the links.
+
+     • DELETE A SECTION: delete everything from <section> to </section>.
+
+     Links order = the order you see on the page (top to bottom).
+     ================================================================ -->
 <main>
   <h1>ParKuma</h1>
 
-  <!-- ============================================================
-       LINK BUTTONS (Add, delete, or rearrange anytime!)
-       ============================================================ -->
-  <nav aria-label="ParKuma links">
-    <a href="https://www.webtoons.com/en/canvas/chained-swords/list?title_no=1189252" target="_blank" rel="noopener noreferrer">Chained Swords (Webtoon)</a>
-    <a href="https://namicomi.com/en/title/bnwzqAJC/chained-swords" target="_blank" rel="noopener noreferrer">Chained Swords (Namicomi)</a>
-    <a href="https://www.instagram.com/parkuma_art" target="_blank" rel="noopener noreferrer">Instagram</a>
-    <a href="https://x.com/parkuma_art" target="_blank" rel="noopener noreferrer">X (Twitter)</a>
-    <a href="https://bsky.app/profile/parkuma.bsky.social" target="_blank" rel="noopener noreferrer">BlueSky</a>
-    <a href="https://www.youtube.com/@ParKuma" target="_blank" rel="noopener noreferrer">YouTube</a>
-    <a href="mailto:parkumaofficial@gmail.com">E-Mail</a>
-  </nav>
+  <div class="sections">
+
+    <!-- ========== SECTION 1: WEBCOMIC ========== -->
+    <section>
+      <h2 class="section-title">Webcomic</h2>
+      <nav class="links" aria-label="Webcomic links">
+        <a href="https://www.webtoons.com/en/canvas/chained-swords/list?title_no=1189252" target="_blank" rel="noopener noreferrer">Chained Swords (Webtoon)</a>
+        <a href="https://namicomi.com/en/title/bnwzqAJC/chained-swords" target="_blank" rel="noopener noreferrer">Chained Swords (Namicomi)</a>
+      </nav>
+    </section>
+
+    <!-- ========== SECTION 2: SOCIALS ========== -->
+    <section>
+      <h2 class="section-title">Socials</h2>
+      <nav class="links" aria-label="Social links">
+        <a href="https://www.instagram.com/parkuma_art" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://x.com/parkuma_art" target="_blank" rel="noopener noreferrer">X (Twitter)</a>
+        <a href="https://bsky.app/profile/parkuma.bsky.social" target="_blank" rel="noopener noreferrer">BlueSky</a>
+        <a href="https://www.youtube.com/@ParKuma" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="mailto:parkumaofficial@gmail.com">E-Mail</a>
+      </nav>
+    </section>
+
+  </div>
 </main>
 
 </body>
